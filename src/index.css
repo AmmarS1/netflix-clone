@@ -1,0 +1,255 @@
+/*// File: src/index.css
+/* Centralized CSS for the Netflix clone. Place your background image at the path used in the hero: '/mnt/data/netflix-assignment-bg-img.jpg' or change the path below. */
+:root{ --netflix-red:#e50914; --bg:#141414; --muted:#b3b3b3 }
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0}
+body{background:var(--bg);font-family:Helvetica,Arial,sans-serif;color:#fff}
+.header{position:fixed;top:0;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:40;transition:background 240ms}
+.header.scrolled{background:rgba(0,0,0,0.65)}
+.logo{font-weight:800;color:var(--netflix-red);font-size:28px}
+.nav{display:flex;gap:18px;align-items:center}
+.nav a{color:#fff;text-decoration:none;font-weight:500}
+.signin{background:var(--netflix-red);border:none;padding:8px 14px;border-radius:4px;cursor:pointer}
+.hero{height:680px;background-image:url('/public/img/netflix-assignment-bg-img.jpg');background-size:cover;background-position:center;position:relative;display:flex;align-items:center}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.65),rgba(0,0,0,0.8));}
+.hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:80px 24px 24px}
+.hero h1{font-size:56px;margin:0 0 16px}
+.hero p{font-size:20px;color:var(--muted);margin:0 0 24px}
+/* carousel controls */
+.carousel-row .carousel-btn {
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+}
+.carousel-row .carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* hide native scrollbar in a tasteful way */
+.carousel-strip {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.carousel-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* small responsive tweak: shrink card dimensions on narrow viewports */
+@media (max-width: 720px) {
+  .carousel-row .card {
+    min-width: 120px !important;
+    height: 180px !important;
+  }
+}
+
+.row-container {
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.row-title {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+.row-posters {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.poster-wrapper {
+  flex: 0 0 auto;
+}
+
+.poster-img {
+  width: 180px;       /* Netflix poster width */
+  height: 270px;      /* Netflix ratio ~ 2:3 */
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.poster-img:hover {
+  transform: scale(1.1);
+}
+
+/* POP-in animation for poster cards */
+@keyframes posterPop {
+  0%   { transform: translateY(12px) scale(0.98); opacity: 0; }
+  60%  { transform: translateY(-6px) scale(1.03); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Apply animation using a custom --i variable for stagger */
+.card {
+  /* ensure it participates in animation and has transform origin */
+  transform-origin: 50% 75%;
+  will-change: transform, opacity;
+  /* If you already had width/height, keep them; animation will respect those */
+  animation-name: posterPop;
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(.2,.9,.3,1);
+  animation-fill-mode: both; /* keeps final state */
+  /* default delay (can be overridden by inline style variable) */
+  animation-delay: calc(var(--i, 0) * 0.06s);
+  opacity: 0; /* start invisible until animation plays */
+}
+
+/* When the element is already visible (e.g. re-render), avoid replaying
+   — optional: toggle a class if you prefer one-time only behaviour. */
+
+/* Hover / focus micro-interaction — subtle lift + scale */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px) scale(1.05);
+  transition: transform 180ms ease-out;
+  z-index: 2;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+}
+
+.card img:hover,
+.card .poster-img:hover {
+  transform: translateY(-6px) scale(1.05);
+  transition: transform 180ms ease-out;
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* Make images fully visible edge-to-edge */
+.card img,
+.card .poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  backface-visibility: hidden;
+}
+
+/* Optional: speed up animation on mobile a bit */
+@media (max-width: 720px) {
+  .card {
+    animation-duration: 360ms;
+    animation-delay: calc(var(--i, 0) * 0.04s);
+  }
+}
+
+
+.email-row{display:flex;gap:8px}
+.email{padding:16px;border-radius:4px;border:none;min-width:360px}
+.cta{background:var(--netflix-red);border:none;padding:16px 22px;border-radius:4px;cursor:pointer}
+.section{padding:36px 24px}
+.row-title{font-size:20px;margin:0 0 12px}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.card{min-width:180px;height:110px;border-radius:6px;background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));display:flex;align-items:flex-end;padding:8px;color:#eee;font-weight:600}
+.feature{display:flex;gap:28px;align-items:center;padding:48px 24px;border-top:1px solid rgba(255,255,255,0.03)}
+.feature .txt{flex:1}
+.feature .img{flex:1;min-height:220px;background:#222;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.faq{max-width:900px;margin:0 auto;padding:24px}
+.faq h2{font-size:28px}
+.faq-list{margin-top:16px}
+.faq-item{background:rgba(255,255,255,0.02);padding:14px;border-radius:6px;margin-bottom:10px;cursor:pointer}
+.faq-answer{margin-top:10px;color:var(--muted)}
+/* CTA section (Netflix-style) */
+.cta-section {
+  background: #000; /* black background to match Netflix */
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 48px 18px;
+  text-align: center;
+}
+
+.cta-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.cta-heading {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* form row */
+.cta-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* input */
+.cta-input {
+  flex: 0 1 480px;
+  max-width: 66%;
+  padding: 14px 12px;
+  background: #111;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  font-size: 16px;
+  outline: none;
+}
+
+.cta-input::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+
+/* button */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #e50914; /* netflix red */
+  color: #fff;
+  border: 0;
+  padding: 13px 18px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.cta-button:active { transform: translateY(1px) }
+.cta-button:focus { box-shadow: 0 0 0 3px rgba(229,9,20,0.18) }
+
+/* small arrow inside button */
+.cta-arrow {
+  font-size: 20px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+/* responsive tweaks */
+@media (max-width: 720px) {
+  .cta-form { flex-direction: column; gap: 12px; }
+  .cta-input { max-width: 100%; width: 100%; }
+  .cta-button { width: 100%; justify-content: center; padding: 12px; }
+  .cta-heading { font-size: 18px; }
+}
+
+.footer{padding:48px 24px;color:var(--muted);font-size:14px}
+.footer .links{display:grid;grid-template-columns:repeat(4,1fr);
+gap:12px;max-width:900px}
+.footer .links a{color:var(--muted)}
+@media (max-width:720px){
+.hero h1{font-size:32px}
+.email{min-width:180px}
+.card{min-width:120px;height:80px}
+.feature{flex-direction:column}
+.footer .links{grid-template-columns:repeat(2,1fr)}
+}
